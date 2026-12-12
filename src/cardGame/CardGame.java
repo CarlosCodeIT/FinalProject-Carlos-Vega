@@ -1,3 +1,11 @@
+/*
+ * Name: Carlos Vega
+ * Date: 12/07/26
+ * Program: BlackJack Card Game
+ * Purpose: Reads card data, creates Card objects, shuffles the deck,
+*         deals cards to the player, checks for pairs, and counts face cards.
+ */
+
 package cardGame;
 
 import java.io.File;
@@ -29,11 +37,14 @@ public class CardGame {
 					Integer.parseInt(fields[2].trim()), fields[3]);
 			deckOfCards.add(newCard);	
 		}
-
+		
+		//TEMPORARY: print deck to verify correct loading
+	/*	for (Card c: deckOfCards) {
+			System.out.println(c);
+			}
+    */
 		shuffle();
 
-		//for(Card c: deckOfCards)
-			//System.out.println(c);
 
 		//deal the player 5 cards
 		for(int i = 0; i < 4; i++) {
@@ -43,6 +54,16 @@ public class CardGame {
 		System.out.println("players cards");
 		for(Card c: playerCards)
 			System.out.println(c);
+		
+		//Count face cards
+		int faceCount = 0;
+		for (Card c : playerCards) {
+			if (c.isFaceCard()) {
+				faceCount++;
+			}
+		}
+		
+		System.out.println("Number of face cards: " + faceCount);
 
 		System.out.println("pairs is " + checkFor2Kind());
 
