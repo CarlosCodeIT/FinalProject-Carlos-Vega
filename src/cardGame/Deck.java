@@ -34,6 +34,21 @@ public class Deck {
 		}
 	}
 	
+	public void shuffle() {
+		Collections.shuffle(deckOfCards);
+	}
 	
+	public Card dealCard() {
+		
+		if(deckOfCards.isEmpty()) {
+			return null;
+		}
+		
+		return deckOfCards.remove(0);
+	}
+	
+	public int cardsRemaining() {
+		return deckOfCards.size();
+	}
 
 }
