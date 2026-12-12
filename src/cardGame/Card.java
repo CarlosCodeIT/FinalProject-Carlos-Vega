@@ -26,6 +26,40 @@ public class Card {
 		   this.cardValue = cardValue;
 		   this.cardPicture = cardPicture;
 	}
+	   
+	 //setters and getters
+
+	 		public String getCardSuit() {
+	 			return cardSuit;
+	 		}
+	 		
+	 		public void setCardSuit(String cardSuit) {
+				this.cardSuit = cardSuit;
+			}
+	 		
+	 		public String getCardName() {
+				return cardName;
+			}
+	 		
+	 		public void setCardName(String cardName) {
+				this.cardName = cardName;
+			}
+	 		
+	 		public int getCardValue() {
+				return cardValue;
+			}
+	 		
+	 		public void setCardValue(int cardValue) {
+				this.cardValue = cardValue;
+			}
+	 		
+	 		public String getCardPicture() {
+				return cardPicture;
+			}
+	 		
+	 		public void setCardPicture(String cardPicture) {
+				this.cardPicture = cardPicture;
+			}
 
 	
 }
