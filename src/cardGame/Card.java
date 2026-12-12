@@ -1,0 +1,31 @@
+/*
+* Name: Carlos Vega
+* Date: 12/07/26
+* Program: BlackJack Card Game
+* Purpose: Defines Card objects, including suit, name, picture,
+*          and provides behavior such as determining whether a card is a face card.
+*/
+
+package cardGame;
+
+import java.util.Objects;
+
+public class Card {
+
+	   private String cardSuit;
+	   private String cardName;
+	   private int cardValue;
+	   private String cardPicture;
+	
+	
+	//constructor
+	   public Card(String cardSuit, String cardName, int cardValue, String cardPicture) {
+		   super();
+		   this.cardSuit = cardSuit;
+		   this.cardName = cardName;
+		   this.cardValue = cardValue;
+		   this.cardPicture = cardPicture;
+	}
+
+	
+}
