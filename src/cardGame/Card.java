@@ -60,6 +60,13 @@ public class Card {
 	 		public void setCardPicture(String cardPicture) {
 				this.cardPicture = cardPicture;
 			}
+	 		
+	 	// Returns true if this card is a face card (Jack, Queen, or King)
+			public boolean isFaceCard() {
+				return cardName.equalsIgnoreCase("Jack") || 
+					   cardName.equalsIgnoreCase("Queen") ||
+					   cardName.equalsIgnoreCase("King");
+			}
 
 	
 }
