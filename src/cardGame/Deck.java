@@ -1,3 +1,11 @@
+/*
+ * Name: Carlos Vega
+ * Date: 12/07/26
+ * Program: BlackJack Card Game
+ * Purpose: Represent and manage a deck of cards by creating, storing, and managing the collection 
+ * of cards used in the game.
+ */
+
 package cardGame;
 
 import java.io.File;
