@@ -2,6 +2,7 @@
  * Name: Carlos Vega
  * Date: 12/07/26
  * Program: BlackJack Card Game
+ * Class: Card
  * Purpose: Defines Card objects, including suit, name, picture,
  *          and provides behavior such as determining whether a card is a face card.
  */
@@ -67,7 +68,7 @@ public class Card {
 				cardName.equalsIgnoreCase("Queen") ||
 				cardName.equalsIgnoreCase("King");
 	}
-	
+	// Determines whether the card is an Ace
 	public boolean isAce() {
 		return cardName.equalsIgnoreCase("Ace");	
 		}

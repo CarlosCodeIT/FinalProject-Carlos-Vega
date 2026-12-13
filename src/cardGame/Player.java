@@ -2,31 +2,38 @@
  * Name: Carlos Vega
  * Date: 12/07/26
  * Program: BlackJack Card Game
+ * Class: Player
  * Purpose: Represent a player in the game and manage the cards in their hand
  *          by storing information about the player and the cards they currently hold.
  */
 
 package cardGame;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Player {
 	
 	protected String name;
-	protected ArrayList<Card> hand;
+	
+	// Data Structure (LinkedList)
+	protected LinkedList<Card> hand;
 	
 	public Player(String name) {
 		this.name = name;
-		hand = new ArrayList<>();
+		hand = new LinkedList<>();
 	}
+	
+	//Adds a card to the player's hand
 	
 	public void addCard(Card card) {
 		hand.add(card);
 	}
 	
-	public ArrayList<Card> getHand() {
+	public LinkedList<Card> getHand() {
 		return hand;
 	}
+	
+	//Displays every card currently in the player's hand
 	
 	public void showHand() {
 		
@@ -36,6 +43,9 @@ public class Player {
 			System.out.println(card);
 		}
 	}
+	
+	//Scoring Algorithm, Calculates total hand value
+	//Ace Handling Algorithm, Every Ace counts as 1-> if possible Aces are converted to 11 without busting
 	
 	public int getHandValue() {
 		
@@ -58,6 +68,8 @@ public class Player {
 		
 		return total;
 	}
+	
+	//Determines whether the player has exceeded 21
 	
 	public boolean isBusted() {
 		return getHandValue() > 21;

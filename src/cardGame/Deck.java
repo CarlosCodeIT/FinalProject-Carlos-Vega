@@ -2,6 +2,7 @@
  * Name: Carlos Vega
  * Date: 12/07/26
  * Program: BlackJack Card Game
+ * Class: Deck
  * Purpose: Represent and manage a deck of cards by creating, storing, and managing the collection 
  * of cards used in the game.
  */
@@ -16,8 +17,10 @@ import java.util.Scanner;
 
 public class Deck {
 	
-	private ArrayList<Card> deckOfCards;
+	// Data Structure (ArrayList) 
 	
+	private ArrayList<Card> deckOfCards;
+	// loads all cards from cards.txt
 	public Deck() {
 		
 		deckOfCards = new ArrayList<>();
@@ -42,9 +45,12 @@ public class Deck {
 		}
 	}
 	
+	//Algorithm (Shuffle)
 	public void shuffle() {
 		Collections.shuffle(deckOfCards);
 	}
+	
+	//Removes the top card from the deck and returns it
 	
 	public Card dealCard() {
 		
@@ -54,6 +60,8 @@ public class Deck {
 		
 		return deckOfCards.remove(0);
 	}
+	
+	//Returns the number of cards remaining in the deck
 	
 	public int cardsRemaining() {
 		return deckOfCards.size();
