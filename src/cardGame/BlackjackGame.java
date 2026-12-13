@@ -1,3 +1,11 @@
+/*
+ * Name: Carlos Vega
+ * Date: 12/07/26
+ * Program: BlackJack Card Game
+ * Purpose: Serves as the main driver, controls the flow of the game by creating deck, dealing cards,
+ *          managing player and dealer turns, determining the winner, and tracking discarded cards.
+ */
+
 package cardGame;
 
 import java.util.Scanner;
