@@ -20,106 +20,152 @@ public class BlackjackGame {
 		
 		Scanner input = new Scanner(System.in);
 		
-		// Creates and shuffles deck
-		Deck deck = new Deck();
-		deck.shuffle();
+		boolean playAgain = true;
 		
-		// Creates player and dealer
-		Player player = new Player("Player");
-		Dealer dealer = new Dealer();
-		
-		// Deals opening cards
-		player.addCard(deck.dealCard());
-		player.addCard(deck.dealCard());
-		
-		dealer.addCard(deck.dealCard());
-		dealer.addCard(deck.dealCard());
-		
-		// Displays player's hand and value
-		System.out.println();
-		player.showHand();
-		
-		System.out.println("\nPlayer Total: " + player.getHandValue());
-		
-		//while player's turn, continue to ask the player to hit or stand
-		
-		while (!player.isBusted()) {
+		//Main game loop, continues running until the player chooses N
+		while(playAgain) {
 			
-			System.out.println("\nHit or Stand?");
-			String choice = input.nextLine();
+			// Clear discard pile for the new round
+			discardPile.clear();
 			
-			if (choice.equalsIgnoreCase("hit")) {
-				
-				Card newCard = deck.dealCard();
-				
-				player.addCard(newCard);
-				
-				System.out.println("You drew: " + newCard);
-				
-				System.out.println("Total: " + player.getHandValue());
+			// Create and shuffle a new deck
+			Deck deck = new Deck();
+			deck.shuffle();
+			
+			// Creates player and dealer
+			Player player = new Player("Player");
+			Dealer dealer = new Dealer();
+			
+			// Deals opening cards
+			player.addCard(deck.dealCard());
+			player.addCard(deck.dealCard());
+			
+			dealer.addCard(deck.dealCard());
+			dealer.addCard(deck.dealCard());
+			
+			System.out.println("\n==============================");
+            System.out.println("      NEW BLACKJACK ROUND");
+            System.out.println("==============================");
+            
+            // Displays player's hand and value
+    		player.showHand();
+    		
+    		System.out.println("\nPlayer Total: " + player.getHandValue());
+    		
+    		// while player's turn, continue to ask the player to hit or stand
+    		while (!player.isBusted()) {
+    			
+    			System.out.println("\nHit or Stand?");
+    			String choice = input.nextLine();
+    			
+    			if (choice.equalsIgnoreCase("hit")) {
+    				
+    				Card newCard = deck.dealCard();
+    				
+    				player.addCard(newCard);
+    				
+    				System.out.println("You drew: " + newCard);
+    				
+    				System.out.println("Total: " + player.getHandValue());
+    			}
+    			else if (choice.equalsIgnoreCase("stand")) {
+    				
+    				break;
+    			}
+    			else {
+    				
+    				System.out.println("Please enter Hit or Stand.");
+    				
+    			}
+    		}
+    		
+    		// Check if player busts
+    		if (player.isBusted()) {
+    			
+    			System.out.println("\nBust! Dealer wins.");
+    			
+    			// Move all cards into the discard pile
+    			for (Card card : player.getHand()) {
+    				discardPile.push(card);
+    			}
+    			
+    			for (Card card : dealer.getHand()) {
+    				discardPile.push(card);
+    			}
+    			
+    			System.out.println("\nDiscard pile size: " + discardPile.size());
+    			
+    			System.out.print("\nPlay another round? (Y/N): ");
+    			
+    			String answer = input.nextLine();
+    			
+    			if(!answer.equalsIgnoreCase("Y")) {
+    				playAgain = false;
+    			}
+    			
+    			continue;
+    			
+    		}
+    		
+    		//While dealer's turn, dealer continues drawing cards until reaching 17
+    		while (dealer.shouldHit()) {
+    			
+    			Card drawnCard = deck.dealCard();
+    			
+    			dealer.addCard(drawnCard);
+    		}
+    		
+    		// Show dealer's final hand
+    		System.out.println("\nDealer's Hand:");
+    		dealer.showHand();
+    		
+    		System.out.println("\nDealer Total: " + dealer.getHandValue());
+    		
+    		// Determines the Winner
+    		System.out.println("\n===== FINAL RESULTS =====");
+    		
+    		System.out.println("Player:" + player.getHandValue());
+    		
+    		System.out.println("Dealer: " + dealer.getHandValue());
+    		
+    		if (dealer.isBusted()) {
+    			
+    			System.out.println("Dealer busts! You win!");
+    		}
+    		else if (player.getHandValue() > dealer.getHandValue()) {
+    			
+    			System.out.println("Player wins!");
+    		}
+            else if (player.getHandValue() < dealer.getHandValue()) {
+    			
+    			System.out.println("Dealer wins!");
+    		}
+            else {
+            	
+            	System.out.println("Push (Tie)");
+            }
+    		
+    		// move all cards played during the round into the discard pile
+			for (Card card : player.getHand()) {
+				discardPile.push(card);
 			}
-			else {
-				break;
+			
+			for (Card card : dealer.getHand()) {
+				discardPile.push(card);
+			}
+			
+			System.out.println("\nDiscard pile size: " + discardPile.size());
+			
+			System.out.print("\nPlay another round? (Y/N): ");
+			
+			String answer = input.nextLine();
+			
+			if(!answer.equalsIgnoreCase("Y")) {
+				playAgain = false;
 			}
 		}
 		
-		// Check if player busts
-		if (player.isBusted()) {
-			
-			System.out.println("Bust! Dealer wins.");
-			
-			input.close();
-			return;
-		}
-		
-		//While dealer's turn, dealer continues drawing cards until reaching 17
-		while (dealer.shouldHit()) {
-			
-			Card drawnCard = deck.dealCard();
-			
-			dealer.addCard(drawnCard);
-		}
-		
-		// Show dealer's final hand
-		System.out.println("\nDealer's Hand:");
-		dealer.showHand();
-		
-		System.out.println("Dealer Total: " + dealer.getHandValue());
-		
-		// Determines the Winner
-		System.out.println("\nFinal Results");
-		
-		System.out.println("Player:" + player.getHandValue());
-		
-		System.out.println("Dealer: " + dealer.getHandValue());
-		
-		if (dealer.isBusted()) {
-			
-			System.out.println("Dealer busts! You win!");
-		}
-		else if (player.getHandValue() > dealer.getHandValue()) {
-			
-			System.out.println("Player wins!");
-		}
-        else if (player.getHandValue() < dealer.getHandValue()) {
-			
-			System.out.println("Dealer wins!");
-		}
-        else {
-        	
-        	System.out.println("Push (Tie)");
-        }
-		
-		// Move all cards into the discard pile after the round
-		for (Card card : player.getHand()) {
-			discardPile.push(card);
-		}
-		
-		for (Card card : dealer.getHand()) {
-			discardPile.push(card);
-		}
-		
-		System.out.println("\nDiscard pile size: " + discardPile.size());
+		System.out.println("\nThanks for playing Blackjack!");
 		
 		input.close();
 	}
