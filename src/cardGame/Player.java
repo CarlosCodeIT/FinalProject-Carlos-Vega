@@ -28,5 +28,31 @@ public class Player {
 			System.out.println(card);
 		}
 	}
+	
+	public int getHandValue() {
+		
+		int total = 0;
+		int aceCount = 0;
+		
+		for(Card card : hand) {
+			
+			total += card.getCardValue();
+			
+			if (card.isAce()) {
+				aceCount++;
+			}
+		}
+		
+		while (aceCount > 0 && total + 10 <= 21) {
+			total += 10;
+			aceCount--;
+		}
+		
+		return total;
+	}
+	
+	public boolean isBusted() {
+		return getHandValue() > 21;
+	}
 
 }
